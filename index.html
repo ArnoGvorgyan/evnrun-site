@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EVNRUN · Run the real streets of Yerevan</title>
+<meta name="description" content="EVNRUN is an endless runner through the real streets of Yerevan. Dodge marshrutkas, jump, slide and don't get caught. Coming soon to Android and iPhone.">
+<link rel="canonical" href="https://evnrun.com/">
+<meta name="theme-color" content="#24133a">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EVNRUN">
+<meta property="og:title" content="EVNRUN · Run the real streets of Yerevan">
+<meta property="og:description" content="An endless runner through Abovyan Street, Northern Avenue, the Opera and the Cascade. Coming soon to Android and iPhone.">
+<meta property="og:url" content="https://evnrun.com/">
+<meta property="og:image" content="https://evnrun.com/img/share.jpg">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/LilitaOne-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"VideoGame","name":"EVNRUN","url":"https://evnrun.com/",
+ "image":"https://evnrun.com/img/share.jpg","genre":"Endless runner","gamePlatform":["Android","iOS"],
+ "inLanguage":["en","hy"],"description":"An endless runner through the real streets of Yerevan."}
+</script>
+<style>
+@font-face{font-family:"Lilita One";src:url("fonts/LilitaOne-Regular.ttf") format("truetype");font-display:swap}
+:root{
+  --night:#24133a; --night-2:#2f1a49; --plum:#5c2c46; --blue:#3e5cbe; --mauve:#b068a0;
+  --rose:#e27c8c; --apricot:#f6a63c; --cream:#fff5e6; --ink:#331a1a; --muted:#d9c8dc;
+  --card:#ffffff12; --line:#ffffff24;
+  --display:"Lilita One","Arial Rounded MT Bold","Trebuchet MS",sans-serif;
+  --body:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--night);color:var(--cream);font:17px/1.55 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--apricot)}
+a:focus-visible{outline:3px solid var(--apricot);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.1;margin:0;letter-spacing:.01em}
+h2{font-size:clamp(2rem,6vw,3.2rem);margin-bottom:.4em}
+h3{font-size:1.45rem}
+p{margin:0 0 1em}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+section{padding:72px 0}
+.kicker{font-family:var(--display);color:var(--apricot);font-size:1.05rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.5em}
+.lead{font-size:1.15rem;color:var(--muted);max-width:40em}
+
+/* Top bar */
+.bar{position:absolute;inset:0 0 auto;z-index:5}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.bar img{width:38px;height:38px;border-radius:10px}
+.bar nav{display:flex;gap:22px}
+.bar nav a{color:var(--cream);text-decoration:none;font-family:var(--display);font-size:1.05rem;opacity:.9}
+.bar nav a:hover{opacity:1;color:var(--apricot)}
+@media (max-width:640px){.bar nav{display:none}}
+
+/* Hero */
+.hero{position:relative;padding:104px 0 64px;overflow:hidden;
+  background:linear-gradient(180deg,#3e5cbe 0%,#7b62b0 30%,#b068a0 52%,#e27c8c 70%,#8a3f62 88%,var(--night) 100%)}
+.hero:before{content:"";position:absolute;left:-10%;top:28%;width:60%;height:45%;background:radial-gradient(closest-side,#ffd6aa66,transparent);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center}
+.title{width:min(520px,92%);margin:0 0 6px -10px}
+.tagline{font-family:var(--display);font-size:clamp(1.6rem,4.4vw,2.5rem);line-height:1.15;margin:0 0 .5em;text-shadow:0 2px 0 #331a1a55}
+.hero p.sub{font-size:1.1rem;color:#fff;max-width:31em;text-shadow:0 1px 2px #331a1a66}
+.stores{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.store{display:flex;flex-direction:column;justify-content:center;min-width:158px;padding:10px 20px;border-radius:14px;
+  background:#1a0d22e6;border:1.5px solid #ffffff40;color:var(--cream);line-height:1.15}
+.store small{font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.store b{font-family:var(--display);font-weight:400;font-size:1.35rem}
+.art{position:relative;justify-self:center;width:min(100%,520px)}
+.art img{border-radius:28px;border:6px solid var(--cream);box-shadow:0 30px 60px #1a0d2299,0 0 0 2px #331a1a;transform:rotate(2.5deg)}
+.badge{position:absolute;left:-14px;bottom:28px;transform:rotate(-6deg);background:var(--apricot);color:var(--ink);
+  font-family:var(--display);font-size:1.15rem;padding:8px 16px;border-radius:12px;box-shadow:0 8px 20px #1a0d2266}
+@media (max-width:860px){
+  .hero{padding-top:84px}
+  .hero .wrap{grid-template-columns:1fr;gap:36px}
+  .title{margin-left:-6px}
+  .art{width:min(100%,440px)}
+}
+
+/* The route */
+.route{background:linear-gradient(180deg,var(--night) 0%,var(--night-2) 100%)}
+.stops{list-style:none;padding:0;margin:28px 0 0;display:flex;flex-wrap:wrap;gap:10px 0;counter-reset:stop}
+.stops li{display:flex;align-items:center;font-family:var(--display);font-size:1.1rem}
+.stops li span{background:var(--card);border:1.5px solid var(--line);padding:7px 14px;border-radius:999px;white-space:nowrap}
+.stops li:not(:last-child):after{content:"";width:26px;border-top:3px dotted var(--apricot);margin:0 6px}
+.stops li.turn span{background:var(--apricot);color:var(--ink);border-color:var(--apricot)}
+@media (max-width:640px){.stops{flex-direction:column;gap:0;border-left:3px dotted var(--apricot);margin-left:12px;padding-left:14px}.stops li{padding:5px 0}.stops li:not(:last-child):after{display:none}}
+.strip{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:34px 16px 18px;margin:0 -16px;
+  scrollbar-width:thin;scrollbar-color:var(--mauve) transparent}
+.strip figure{flex:0 0 auto;width:min(62vw,250px);margin:0;scroll-snap-align:center}
+.strip img{border-radius:22px;border:5px solid #120a1a;box-shadow:0 14px 30px #0008;aspect-ratio:9/16;object-fit:cover;background:#120a1a}
+.strip figcaption{font-family:var(--display);font-size:1.05rem;margin-top:10px;text-align:center}
+.strip figcaption small{display:block;font-family:var(--body);font-size:.88rem;color:var(--muted)}
+
+/* Runners */
+.cast{background:var(--night-2)}
+.runners{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:30px}
+.runner{background:linear-gradient(180deg,#ffffff14,#ffffff06);border:1.5px solid var(--line);border-radius:22px;padding:14px 14px 18px;display:flex;flex-direction:column}
+.runner .pic{border-radius:16px;background:radial-gradient(circle at 50% 70%,var(--c,#b068a0) 0%,transparent 70%);margin:-4px -4px 10px}
+.runner img{width:100%;aspect-ratio:479/640;object-fit:contain}
+.runner h3{color:var(--cream)}
+.runner p{font-size:.95rem;color:var(--muted);margin:.4em 0 .8em;flex:1}
+.chased{font-size:.85rem;border-top:1px dashed var(--line);padding-top:10px;color:var(--cream)}
+.chased b{color:var(--rose);font-weight:600}
+@media (max-width:1000px){.runners{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:640px){.runners{grid-template-columns:repeat(2,1fr);gap:12px}.runner{padding:10px 10px 14px}.runner h3{font-size:1.2rem}}
+.caught{margin-top:26px;font-family:var(--display);font-size:1.3rem;color:var(--rose)}
+
+/* Hazards + power-ups */
+.split{display:grid;grid-template-columns:1fr 300px;gap:48px;align-items:center}
+@media (max-width:860px){.split{grid-template-columns:1fr}.split .phone{justify-self:center}}
+.phone img{width:min(300px,72vw);border-radius:28px;border:6px solid #120a1a;box-shadow:0 24px 50px #000a;transform:rotate(-2deg)}
+.list{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:12px}
+.list li{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px 18px}
+.list li b{font-family:var(--display);font-weight:400;font-size:1.2rem;display:block;color:var(--cream)}
+.list li span{color:var(--muted);font-size:.97rem}
+.powers{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px}
+.power{border-radius:20px;padding:20px;color:var(--ink);background:var(--bg)}
+.power h3{font-size:1.35rem;margin-bottom:.3em}
+.power p{margin:0;font-size:.97rem}
+@media (max-width:900px){.powers{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:480px){.powers{grid-template-columns:1fr}}
+.powers-note{margin-top:18px;color:var(--muted)}
+
+/* Promises */
+.fair{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+.fair div{border-left:4px solid var(--apricot);padding:4px 0 4px 16px}
+.fair b{font-family:var(--display);font-weight:400;font-size:1.3rem;display:block}
+.fair span{color:var(--muted);font-size:.97rem}
+@media (max-width:760px){.fair{grid-template-columns:1fr}}
+
+/* Call to action */
+.cta{text-align:center;background:linear-gradient(180deg,var(--night) 0%,#5c2c46 60%,#8a3f62 100%)}
+.cta img.icon{width:112px;height:112px;border-radius:26px;margin:0 auto 22px;box-shadow:0 14px 30px #0008}
+.cta .stores{justify-content:center}
+.cta p{color:var(--muted);margin-top:22px}
+footer{background:#170b22;color:var(--muted);font-size:.92rem;padding:28px 0}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 22px}
+footer a{color:var(--cream)}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a href="#top" aria-label="EVNRUN home"><img src="img/icon_192.png" alt="" width="38" height="38"></a>
+    <nav aria-label="Sections">
+      <a href="#route">The route</a>
+      <a href="#runners">Runners</a>
+      <a href="#powerups">Power-ups</a>
+      <a href="#get">Get it</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1><img class="title" src="img/evnrun_title.webp" alt="EVNRUN" width="1095" height="298"></h1>
+      <p class="tagline">Run the real streets of Yerevan.</p>
+      <p class="sub">An endless runner down Abovyan Street, along Northern Avenue, past the Opera and up the Cascade. Dodge marshrutkas, jump, slide, and don't get caught.</p>
+      <div class="stores" aria-label="Where to get it">
+        <div class="store"><small>Coming soon to</small><b>Google Play</b></div>
+        <div class="store"><small>Coming soon to</small><b>App Store</b></div>
+      </div>
+    </div>
+    <div class="art">
+      <img src="img/chase_1254.webp" srcset="img/chase_720.webp 720w, img/chase_1254.webp 1254w" sizes="(max-width:860px) 92vw, 520px"
+           width="1254" height="1254" alt="A plump official in a plum suit runs off with a briefcase of cash, chased by an agent in sunglasses, with Mount Ararat behind them.">
+      <div class="badge">Coming soon</div>
+    </div>
+  </div>
+</section>
+
+<section class="route" id="route">
+  <div class="wrap">
+    <div class="kicker">The route</div>
+    <h2>One loop through the city</h2>
+    <p class="lead">Start at the top of Abovyan Street and run. The streets are modelled on the real ones, building by building, with Mount Ararat on the horizon.</p>
+    <ol class="stops">
+      <li><span>Abovyan Street</span></li>
+      <li class="turn"><span>Swipe right at the Key</span></li>
+      <li><span>Northern Avenue</span></li>
+      <li><span>Freedom Square</span></li>
+      <li><span>France Square</span></li>
+      <li><span>The Cascade</span></li>
+      <li><span>Cable car back</span></li>
+    </ol>
+    <div class="strip" tabindex="0" aria-label="Screenshots">
+      <figure><img src="img/shot_abovyan.webp" width="540" height="960" loading="lazy" alt="Running down Abovyan Street past parked cars and a marshrutka."><figcaption>Abovyan Street<small>where every run starts</small></figcaption></figure>
+      <figure><img src="img/shot_northern.webp" width="540" height="960" loading="lazy" alt="Northern Avenue with a teenager on an e-scooter heading straight for the runner."><figcaption>Northern Avenue<small>watch for scooters</small></figcaption></figure>
+      <figure><img src="img/shot_garden.webp" width="540" height="960" loading="lazy" alt="The garden at the foot of the Cascade with its sculptures."><figcaption>The Cascade garden<small>mind the sculptures</small></figcaption></figure>
+      <figure><img src="img/shot_climb.webp" width="540" height="960" loading="lazy" alt="Running up the Cascade's wide stairs."><figcaption>Up the Cascade<small>five lanes of stairs</small></figcaption></figure>
+      <figure><img src="img/shot_rush.webp" width="540" height="960" loading="lazy" alt="Flying above the street during a coffee rush."><figcaption>Coffee rush<small>over the traffic at full speed</small></figcaption></figure>
+      <figure><img src="img/shot_shop.webp" width="540" height="960" loading="lazy" alt="The shop with runners to unlock."><figcaption>The shop<small>unlock runners by playing</small></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="cast" id="runners">
+  <div class="wrap">
+    <div class="kicker">Runners</div>
+    <h2>Five runners, five chasers</h2>
+    <p class="lead">Everyone in EVNRUN is running from someone.</p>
+    <div class="runners">
+      <article class="runner" style="--c:#3e7bd0"><div class="pic"><img src="img/runner_jimmi.webp" width="479" height="640" loading="lazy" alt="Jimmi, a courier with a big yellow delivery backpack."></div>
+        <h3>Jimmi</h3><p>The delivery courier. The order is late.</p><div class="chased">Chased by <b>the hungry customer</b></div></article>
+      <article class="runner" style="--c:#e8743a"><div class="pic"><img src="img/runner_konus_samo.webp" width="479" height="640" loading="lazy" alt="Cone Samo in a striped tracksuit, a traffic cone on his head."></div>
+        <h3>Cone Samo</h3><p>Believes a traffic cone makes a parking spot his.</p><div class="chased">Chased by <b>the neighbour he took it from</b></div></article>
+      <article class="runner" style="--c:#c9a7d8"><div class="pic"><img src="img/runner_pakhats_hars.webp" width="479" height="640" loading="lazy" alt="The Runaway Bride in a lace gown, holding her bouquet."></div>
+        <h3>Runaway Bride</h3><p>Fleeing her own wedding, bouquet and all.</p><div class="chased">Chased by <b>her mother-in-law</b></div></article>
+      <article class="runner" style="--c:#c0503c"><div class="pic"><img src="img/runner_mangal_musheg.webp" width="479" height="640" loading="lazy" alt="Mangal Musheg in an apron, holding a skewer of khorovats."></div>
+        <h3>Mangal Musheg</h3><p>Carrying a skewer of sizzling khorovats.</p><div class="chased">Chased by <b>three street dogs</b></div></article>
+      <article class="runner" style="--c:#7a3c8c"><div class="pic"><img src="img/runner_grp_kasharqovich.webp" width="479" height="640" loading="lazy" alt="Grp Kasharqich in a plum suit, a briefcase of cash under his arm."></div>
+        <h3>Grp Kasharqich</h3><p>A made-up official running off with the budget.</p><div class="chased">Chased by <b>a masked agent</b></div></article>
+    </div>
+    <p class="caught">Stumble once and your chaser closes in. Stumble again and you're caught.</p>
+  </div>
+</section>
+
+<section id="city">
+  <div class="wrap split">
+    <div>
+      <div class="kicker">Dodge the city</div>
+      <h2>Yerevan is in your way</h2>
+      <ul class="list">
+        <li><b>Marshrutkas</b><span>Too tall to jump. Go round them, or take a Zhiguli's hood onto the roof.</span></li>
+        <li><b>Manhole covers</b><span>Floating on bursts of water. Don't step in the hole.</span></li>
+        <li><b>E-scooters</b><span>Teenagers on hired scooters, heading straight at you.</span></li>
+        <li><b>Dhol players, plant pots, parked cars</b><span>Jump them, slide them, or switch lanes.</span></li>
+        <li><b>The Key of Yerevan</b><span>Slide right through it.</span></li>
+      </ul>
+    </div>
+    <div class="phone"><img src="img/shot_ramp.webp" width="540" height="960" loading="lazy" alt="A runner jumping from a Zhiguli onto a marshrutka on Abovyan Street."></div>
+  </div>
+</section>
+
+<section class="cast" id="powerups">
+  <div class="wrap">
+    <div class="kicker">Power-ups</div>
+    <h2>A little help</h2>
+    <div class="powers">
+      <div class="power" style="--bg:#f6a63c"><h3>Apricot Magnet</h3><p>Pulls in the coins around you.</p></div>
+      <div class="power" style="--bg:#9fd27c"><h3>Grandma's Dolma</h3><p>Takes a crash for you.</p></div>
+      <div class="power" style="--bg:#8fc3f2"><h3>Super trainers</h3><p>Jump high enough to clear a marshrutka.</p></div>
+      <div class="power" style="--bg:#e6b48c"><h3>Coffee rush</h3><p>Lifts you over the street at full speed.</p></div>
+    </div>
+    <p class="powers-note">Upgrade each one in the shop with the drams you earn. Near misses pay a bonus.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="kicker">Fair play</div>
+    <h2>Just the game</h2>
+    <div class="fair">
+      <div><b>No ads</b><span>Nothing interrupts a run.</span></div>
+      <div><b>Nothing to buy</b><span>Every runner and upgrade is unlocked by playing.</span></div>
+      <div><b>Plays offline</b><span>No connection needed.</span></div>
+      <div><b>English or Armenian</b><span>Switch any time in the settings.</span></div>
+      <div><b>Learn in a minute</b><span>Swipe left and right to move, up to jump, down to slide.</span></div>
+      <div><b>Nothing collected</b><span>Your progress stays on your phone. <a href="privacy/">Privacy policy</a></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="get">
+  <div class="wrap">
+    <img class="icon" src="img/icon_256.webp" width="256" height="256" alt="The EVNRUN app icon">
+    <h2>Coming soon to Android and iPhone</h2>
+    <div class="stores">
+      <div class="store"><small>Coming soon to</small><b>Google Play</b></div>
+      <div class="store"><small>Coming soon to</small><b>App Store</b></div>
+    </div>
+    <p>Questions or ideas? Write to <a href="mailto:hello@evnrun.com">hello@evnrun.com</a></p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 EVNRUN</span>
+    <nav aria-label="Footer">
+      <a href="privacy/">Privacy policy</a>
+      <a href="mailto:support@evnrun.com">Support: support@evnrun.com</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
